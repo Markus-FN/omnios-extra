@@ -1,0 +1,9 @@
+<include binlink.mog>
+<include manlink.mog>
+#<transform file path=.*/\.packlist$ -> drop>
+#<transform dir path=$(PREFIX)/lib/perl5(/.*)? -> drop>
+# lib is now empty and can be removed. 
+#<transform dir path=$(PREFIX)/lib -> drop>
+
+license LICENSE.md license=MIT
+#license files/Artistic license=Artistic
