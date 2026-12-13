@@ -5,7 +5,6 @@
 . ../../lib/build.sh
 
 PROG=stow
-#IMAGE=Image-ExifTool
 VER=2.4.1
 PKG=ooce/util/stow
 SUMMARY="stow - symling farm manager"
@@ -20,10 +19,7 @@ set_arch 64
 
 set_mirror "ftp.gnu.org/gnu"
 set_checksum sha256 "0d85a8513677e7923697bce42cdbb33d2b57af915abde1d0671e7ae80b2ef0b4"
-#set_builddir $IMAGE"-"$VER
 
-PERL_MAKE_TEST=1
-#SKIP_LICENCES="Various"
 
 OPREFIX=${PREFIX}
 PREFIX+="/${PROG}"
