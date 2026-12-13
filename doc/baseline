@@ -316,6 +316,7 @@ extra.omnios ooce/util/qemu-ga
 extra.omnios ooce/util/qemu-img
 extra.omnios ooce/util/rargs
 extra.omnios ooce/util/rlwrap
+extra.omnios ooce/util/stow
 extra.omnios ooce/util/stress-ng
 extra.omnios ooce/util/u-boot
 extra.omnios ooce/util/uefivars
