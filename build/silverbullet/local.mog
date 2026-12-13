@@ -5,5 +5,19 @@
 # lib is now empty and can be removed. 
 #<transform dir path=$(PREFIX)/lib -> drop>
 
+group groupname=silverbullet gid=150
+
+user username=silverbullet uid=150 group=silverbullet \
+    gcos-field="SilverBullet Service" \
+    home-dir=/var/opt/ooce/silverbullet \
+    login-shell=/usr/bin/false \
+    password=NP ftpuser=false
+
+dir path=var/opt/ooce/silverbullet \
+    owner=silverbullet group=silverbullet mode=0750
+
+dir path=var/opt/ooce/silverbullet/space \
+    owner=silverbullet group=silverbullet mode=0750
+
 license LICENSE.md license=MIT
 #license files/Artistic license=Artistic

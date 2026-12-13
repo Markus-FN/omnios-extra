@@ -5,7 +5,6 @@
 . ../../lib/build.sh
 
 PROG=silverbullet
-IMAGE=
 VER=3.0.1
 PKG=ooce/application/silverbullet
 SUMMARY="ExifTool - open source markdown knowlege base software"
@@ -19,10 +18,7 @@ set_arch 64
 
 set_mirror $GITHUB"/silverbulletmd/$PROG/archive/refs/"
 set_checksum sha256 "ed571f44d042fe860dba5ef1f1774d6b1ad481aebc55ca4b25e536901915586e"
-#set_builddir $IMAGE"-"$VER
 
-PERL_MAKE_TEST=1
-SKIP_LICENCES="Various"
 build_frontend() {
 
     pushd "$TMPDIR/$BUILDDIR" > /dev/null || logerr "Invalid build directory"
@@ -31,8 +27,6 @@ build_frontend() {
     logcmd npm ci || logerr "buidling frontend failed"
     logmsg "building frontend"
     logcmd npm run build || logerr "building frontend failed"
-    logmsg "building plug compilers"
-    logcmd npm run build:plug-compile || logerr "building frontend failed"
     
     popd > /dev/null
 }
@@ -48,16 +42,13 @@ XFORM_ARGS="
     -DPKGROOT=$PROG
 "
 
-#RUN_DEPENDS_IPS+="
-#   runtime/perl   
-#"
-
 init
 #download_source "tags" $VER
 #prep_build
 #build_frontend
 #build_rust
 #install_rust
-strip_install
+#strip_install
+install_smf application $PROG.xml $PROG
 make_package
-clean_up
+#clean_up

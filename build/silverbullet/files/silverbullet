@@ -1,0 +1,40 @@
+#!/usr/bin/ksh
+
+. /lib/svc/share/smf_include.sh
+
+BINARY=/opt/ooce/silverbullet/bin/silverbullet
+
+SPACE=$(/usr/bin/svcprop -p config/space "$SMF_FMRI")
+HOSTNAME=$(/usr/bin/svcprop -p config/hostname "$SMF_FMRI")
+PORT=$(/usr/bin/svcprop -p config/port "$SMF_FMRI")
+SB_FS_WATCH=$(/usr/bin/svcprop -p config/fs_watch "$SMF_FMRI")
+
+export SB_FS_WATCH
+
+if [ ! -x "$BINARY" ]; then
+    echo "SilverBullet executable not found: $BINARY"
+    exit $SMF_EXIT_ERR_CONFIG
+fi
+
+if [ ! -d "$SPACE" ] || [ ! -w "$SPACE" ]; then
+    echo "Space directory missing or not writable: $SPACE"
+    exit $SMF_EXIT_ERR_CONFIG
+fi
+
+case "$SB_FS_WATCH" in
+    auto|poll|off)
+        ;;
+    *)
+        echo "Invalid filesystem watcher mode: $SB_FS_WATCH"
+        exit $SMF_EXIT_ERR_CONFIG
+        ;;
+esac
+
+umask 027
+
+"$BINARY" \
+    -L "$HOSTNAME" \
+    -p "$PORT" \
+    "$SPACE" &
+
+exit $SMF_EXIT_OK

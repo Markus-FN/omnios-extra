@@ -66,6 +66,7 @@
 | pkg5		| 97	| pkg5srv
 | extra		| 98	| squid
 | extra		| 99	| victorialogs
+| extra     | 150   | silverbullet
 
 ### Groups
 
@@ -134,3 +135,4 @@
 | pkg5		| 97	| pkg5srv
 | extra		| 98	| squid
 | extra		| 99	| victorialogs
+| extra     | 150   | silverbullet
