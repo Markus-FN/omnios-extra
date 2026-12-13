@@ -43,12 +43,12 @@ XFORM_ARGS="
 "
 
 init
-#download_source "tags" $VER
-#prep_build
-#build_frontend
-#build_rust
-#install_rust
-#strip_install
+download_source "tags" $VER
+prep_build
+build_frontend
+build_rust
+install_rust
+strip_install
 install_smf application $PROG.xml $PROG
 make_package
-#clean_up
+clean_up
